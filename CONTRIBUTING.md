@@ -16,7 +16,7 @@ Be respectful and inclusive. We follow the [Contributor Covenant](https://www.co
 ### Setup
 
 ```bash
-git clone https://github.com/your-org/agent-eval-harness.git
+git clone https://github.com/Siddharth-1001/agent-eval-harness.git
 cd agent-eval-harness
 uv sync --all-extras
 ```
