@@ -19,7 +19,7 @@ def make_call(tool_name: str, input_args: dict) -> ToolCall:
 
 def make_trace_with_call(
     tool_name: str, input_args: dict, tool_config: ToolHallucinationConfig
-) -> Trace:
+) -> tuple[Trace, HallucinationConfig, ToolCall]:
     call = make_call(tool_name, input_args)
     turn = Turn(turn_id=0, role="assistant", content="test content", tool_calls=[call])
     config = HallucinationConfig(tools={tool_name: tool_config})

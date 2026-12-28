@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import Any
+from typing import Any, cast
 
-from agent_eval.tracer.schema import TokenCount, ToolCall, Trace, Turn
+from agent_eval.tracer.schema import Role, TokenCount, ToolCall, Trace, Turn
 
 
 class TraceCollector:
@@ -38,7 +38,7 @@ class TraceCollector:
     def start_turn(self, role: str, content: str) -> int:
         """Begin a new turn. Returns the turn_id."""
         turn_id = len(self._turns)
-        turn = Turn(turn_id=turn_id, role=role, content=content)
+        turn = Turn(turn_id=turn_id, role=cast(Role, role), content=content)
         self._turns.append(turn)
         self._turn_start_times[turn_id] = time.monotonic()
         return turn_id

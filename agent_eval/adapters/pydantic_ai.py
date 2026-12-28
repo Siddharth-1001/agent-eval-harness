@@ -40,7 +40,7 @@ class _WrappedPydanticAgent:
         tool_calls: list[ToolCall] = []
         try:
             all_messages = getattr(result, "all_messages", None)
-            messages = all_messages() if callable(all_messages) else all_messages or []
+            messages: Any = all_messages() if callable(all_messages) else all_messages or []
 
             for msg in messages:
                 parts = getattr(msg, "parts", [])

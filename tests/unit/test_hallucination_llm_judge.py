@@ -255,12 +255,13 @@ async def test_anthropic_llm_judge_returns_flags():
     import sys
     from unittest.mock import AsyncMock, MagicMock
 
-    mock_content_block = MagicMock()
+    thinking_block = MagicMock(type="thinking", spec=["type", "thinking"])
+    mock_content_block = MagicMock(type="text")
     mock_content_block.text = (
         "HALLUCINATION: city | expected: real city | received: Narnia | confidence: 0.95"
     )
     mock_response = MagicMock()
-    mock_response.content = [mock_content_block]
+    mock_response.content = [thinking_block, mock_content_block]
 
     mock_client = AsyncMock()
     mock_client.messages.create = AsyncMock(return_value=mock_response)

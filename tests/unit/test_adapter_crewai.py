@@ -16,7 +16,7 @@ def writer_config(tmp_path: Path) -> TraceWriterConfig:
     return TraceWriterConfig(output_dir=tmp_path)
 
 
-def _make_mock_crewai(kickoff_return: object = "crew result") -> MagicMock:
+def _make_mock_crewai(kickoff_return: object = "crew result") -> tuple[MagicMock, MagicMock]:
     """Return a mock crewai module with Crew that returns kickoff_return."""
     mock_module = MagicMock()
     mock_crew_instance = MagicMock()

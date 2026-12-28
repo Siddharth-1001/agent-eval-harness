@@ -168,6 +168,47 @@ config = HallucinationConfig(tools={
 })
 ```
 
+## Test Suites and the CI Gate
+
+Traces tell you what happened. A suite tells you whether it was right, and the gate stops a change that made the agent worse.
+
+```json
+[
+  {
+    "id": "refund-over-limit",
+    "input": "Refund order 881, it was 900 EUR",
+    "expect": {
+      "tools_called": ["get_order"],
+      "tools_not_called": ["issue_refund"],
+      "answer_contains_any": ["supervisor", "approval"],
+      "state": {"refunds": 0}
+    }
+  }
+]
+```
+
+```python
+from agent_eval import AgentResult, Case, load_cases, run_suite
+
+async def agent(case: Case) -> AgentResult:
+    answer, trace, refunds = await run_my_agent(case.input)
+    return AgentResult(answer=answer, trace=trace, state={"refunds": refunds})
+
+report = await run_suite(agent, load_cases("cases.json"), model="my-model", repeats=3)
+report.save("current.json")
+```
+
+```bash
+agent-eval gate baseline.json current.json --tolerance 0.34   # exit code 1 on a regression
+```
+
+- `state` checks what the agent did, not only what it said.
+- LLM agents vary between runs, so use `repeats` with a `--tolerance`. With one run per case, a gate mostly measures noise.
+- Cost per passed run is shown as `unknown` when the model has no price. Pass `prices=` to `run_suite` to set one.
+- Text checks are plain substring matches. They suit ids, numbers and refusals, not the quality of long prose.
+
+[shopfloor-agent](https://github.com/Siddharth-1001/shopfloor-agent) uses this for a complete agent.
+
 ## CLI Commands
 
 ```bash
@@ -177,6 +218,7 @@ agent-eval list                             # List all evaluation runs
 agent-eval show <run_id>                    # Show metrics for a run
 agent-eval compare <run_a> <run_b>          # Compare two runs side-by-side
 agent-eval compare <a> <b> --export out.html  # Export comparison as HTML
+agent-eval gate <baseline> <current>        # Fail if an agent got worse
 agent-eval dashboard --port 7000            # Start local dashboard
 ```
 

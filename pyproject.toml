@@ -46,6 +46,9 @@ dev = ["agent-eval-harness[dev]"]
 target-version = "py312"
 line-length = 100
 
+[tool.ruff.format]
+exclude = ["*.md"]
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 

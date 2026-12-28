@@ -7,6 +7,9 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 
+Role = Literal["user", "assistant", "system", "tool"]
+
+
 class HallucinationFlag(BaseModel):
     argument_name: str
     expected: str
@@ -36,7 +39,7 @@ class TokenCount(BaseModel):
 
 class Turn(BaseModel):
     turn_id: int
-    role: Literal["user", "assistant", "system", "tool"]
+    role: Role
     content: str
     tool_calls: list[ToolCall] = Field(default_factory=list)
     latency_ms: int = 0

@@ -13,8 +13,11 @@ from typing import Annotated
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
+
+from agent_eval.suite import SuiteReport, find_regressions
 
 logger = logging.getLogger("agent_eval.cli")
 
@@ -274,6 +277,52 @@ def compare(
         export_path = Path(export).expanduser().resolve()
         export_path.write_text(html, encoding="utf-8")
         console.print(f"[green]Exported comparison to:[/green] {export_path}")
+
+
+@app.command("gate")
+def gate(
+    baseline: Annotated[Path, typer.Argument(help="Saved suite report to compare against")],
+    current: Annotated[Path, typer.Argument(help="Suite report of the new version")],
+    tolerance: Annotated[
+        float,
+        typer.Option("--tolerance", help="Accepted drop in a case's pass rate, 0.0 to 1.0"),
+    ] = 0.0,
+    min_pass_rate: Annotated[
+        float,
+        typer.Option("--min-pass-rate", help="Lowest accepted overall pass rate, 0.0 to 1.0"),
+    ] = 0.0,
+) -> None:
+    """Fail (exit code 1) if an agent got worse than its baseline."""
+    try:
+        old, new = SuiteReport.load(baseline), SuiteReport.load(current)
+    except (OSError, ValueError) as exc:
+        err_console.print(f"Error: could not read a suite report: {exc}", markup=False)
+        raise typer.Exit(2) from None
+
+    table = Table(title="Gate", header_style="bold cyan")
+    table.add_column("Metric")
+    table.add_column(f"Baseline: {escape(old.model)}", justify="right")
+    table.add_column(f"Current: {escape(new.model)}", justify="right")
+    table.add_row("Pass rate", f"{old.pass_rate:.0%}", f"{new.pass_rate:.0%}")
+    table.add_row(
+        "Cost per passed run",
+        _fmt_cost(old.cost_per_passed_run),
+        _fmt_cost(new.cost_per_passed_run),
+    )
+    console.print(table)
+
+    problems = find_regressions(old, new, tolerance=tolerance)
+    if new.pass_rate < min_pass_rate:
+        problems.append(f"overall pass rate {new.pass_rate:.0%} is below {min_pass_rate:.0%}")
+    for problem in problems:
+        err_console.print(f"- {problem}", markup=False)
+    if problems:
+        raise typer.Exit(1)
+    console.print("[green]No regressions.[/green]")
+
+
+def _fmt_cost(cost: float | None) -> str:
+    return "unknown" if cost is None else f"${cost:.5f}"
 
 
 @app.command("dashboard")

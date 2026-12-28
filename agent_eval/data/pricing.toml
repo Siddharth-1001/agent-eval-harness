@@ -1,20 +1,33 @@
 # Pricing in USD per 1M tokens
-# Last updated: 2026-04-06
+# Last updated: 2026-04-06 (Anthropic models with current ids: 2026-12-28)
 # Source: Official provider pricing pages
 # To override at runtime, use MetricsConfig(pricing_overrides={...})
 
 # ── Anthropic ─────────────────────────────────────────────────────────────────
+[models."claude-opus-5-6"]
+input_per_1m  = 4.00
+output_per_1m = 20.00
+
+[models."claude-sonnet-5-6"]
+input_per_1m  = 2.00
+output_per_1m = 10.00
+
+# Prompts up to 100K tokens; longer prompts cost more.
+[models."claude-haiku-5-5"]
+input_per_1m  = 0.10
+output_per_1m = 0.50
+
 [models."claude-opus-4-6"]
-input_per_1m  = 15.00
-output_per_1m = 75.00
+input_per_1m  = 5.00
+output_per_1m = 25.00
 
 [models."claude-sonnet-4-6"]
 input_per_1m  = 3.00
 output_per_1m = 15.00
 
 [models."claude-haiku-4-5"]
-input_per_1m  = 0.80
-output_per_1m = 4.00
+input_per_1m  = 1.00
+output_per_1m = 5.00
 
 [models."claude-4-opus"]
 input_per_1m  = 15.00

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Test suites (`agent_eval.suite`): cases with expected results, repeats, saved reports and cost per passed run
+- `agent-eval gate`: exits with code 1 when an agent got worse than its baseline
+
+### Changed
+- Corrected the prices of `claude-opus-4-6` and `claude-haiku-4-5`, and added current Claude models
+- CI also runs on `master`, the default branch
+
 ### Security
 - **Fixed** path traversal vulnerability in CLI `_load_trace` — run IDs now validated against UUID format
 - **Fixed** XSS vulnerability in dashboard HTML — all user data escaped before DOM insertion
@@ -15,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Added** SECURITY.md with vulnerability reporting policy and threat model
 
 ### Fixed
+- **Fixed** the Anthropic LLM judge crashing when a reply starts with a thinking block
 - **Fixed** pricing.toml opened on every trace write — now cached with `functools.cache`
 - **Fixed** cost.py `_load_pricing` called on every `CostCalculator` instantiation — now cached
 - **Fixed** silent error swallowing — replaced bare `except: pass` with proper logging

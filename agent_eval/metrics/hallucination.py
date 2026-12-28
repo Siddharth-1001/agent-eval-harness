@@ -305,7 +305,8 @@ class AnthropicLLMJudge:
             max_tokens=1024,
             messages=[{"role": "user", "content": prompt}],
         )
-        raw = response.content[0].text if response.content else ""
+        # Thinking blocks can come before the text, so do not assume the first block is text.
+        raw = "".join(block.text for block in response.content if block.type == "text")
         return _parse_judge_response(raw, tool_call, sensitivity)
 
 

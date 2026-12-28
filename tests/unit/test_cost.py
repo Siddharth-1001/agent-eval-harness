@@ -56,18 +56,18 @@ async def test_pricing_overrides_work():
 
 @pytest.mark.asyncio
 async def test_cost_per_turn_computed_correctly():
-    # claude-haiku-4-5: input=0.80/1M, output=4.00/1M
+    # claude-haiku-4-5: input=1.00/1M, output=5.00/1M
     turns = [
-        make_turn(0, 100_000, 50_000),  # 0.1M * 0.80 + 0.05M * 4.00 = 0.08 + 0.20 = 0.28
-        make_turn(1, 200_000, 100_000),  # 0.2M * 0.80 + 0.1M * 4.00  = 0.16 + 0.40 = 0.56
+        make_turn(0, 100_000, 50_000),  # 0.1M * 1.00 + 0.05M * 5.00 = 0.10 + 0.25 = 0.35
+        make_turn(1, 200_000, 100_000),  # 0.2M * 1.00 + 0.1M * 5.00  = 0.20 + 0.50 = 0.70
     ]
     trace = make_trace("claude-haiku-4-5", turns)
     result = await CostCalculator().analyze(trace)
     assert len(result.cost_per_turn) == 2
     assert result.cost_per_turn[0].turn_id == 0
-    assert result.cost_per_turn[0].cost_usd == pytest.approx(0.28)
+    assert result.cost_per_turn[0].cost_usd == pytest.approx(0.35)
     assert result.cost_per_turn[1].turn_id == 1
-    assert result.cost_per_turn[1].cost_usd == pytest.approx(0.56)
+    assert result.cost_per_turn[1].cost_usd == pytest.approx(0.70)
     assert result.total_usd == pytest.approx(0.84)
 
 
