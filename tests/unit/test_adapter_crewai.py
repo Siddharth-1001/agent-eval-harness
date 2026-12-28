@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -207,3 +207,15 @@ class TestEvalHarnessCrew:
         roles = {t["role"] for t in data["turns"]}
         assert "user" in roles
         assert "assistant" in roles
+
+
+@pytest.mark.parametrize("method", ["akickoff", "kickoff_async"])
+async def test_async_kickoff_on_new_and_old_crewai(tmp_path, method):
+    config = TraceWriterConfig(output_dir=tmp_path)
+    mock_module, instance = _make_mock_crewai()
+    if method == "kickoff_async":
+        instance.akickoff = None
+    setattr(instance, method, AsyncMock(return_value="async result"))
+    crew = _build_crew(config, mock_module)
+    assert await crew.akickoff() == "async result"
+    assert len(list(tmp_path.glob("*.json"))) == 1

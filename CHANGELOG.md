@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Added** SECURITY.md with vulnerability reporting policy and threat model
 
 ### Fixed
+- **Fixed** `EvalHarnessCrew.akickoff` failing on CrewAI versions without `Crew.akickoff`
 - **Fixed** the Anthropic LLM judge crashing when a reply starts with a thinking block
 - **Fixed** pricing.toml opened on every trace write — now cached with `functools.cache`
 - **Fixed** cost.py `_load_pricing` called on every `CostCalculator` instantiation — now cached

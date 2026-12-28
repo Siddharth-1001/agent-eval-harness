@@ -114,7 +114,9 @@ class EvalHarnessCrew:
         start = time.monotonic()
         user_turn_id = await self._collector.async_start_turn("user", "kickoff")
         try:
-            result = await self._crew.akickoff()
+            # Older CrewAI versions only have kickoff_async.
+            run = getattr(self._crew, "akickoff", None) or self._crew.kickoff_async
+            result = await run()
             latency_ms = int((time.monotonic() - start) * 1000)
             await self._collector.async_end_turn(user_turn_id, latency_ms=latency_ms)
 
