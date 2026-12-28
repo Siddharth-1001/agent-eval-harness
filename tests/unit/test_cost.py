@@ -68,7 +68,7 @@ async def test_cost_per_turn_computed_correctly():
     assert result.cost_per_turn[0].cost_usd == pytest.approx(0.35)
     assert result.cost_per_turn[1].turn_id == 1
     assert result.cost_per_turn[1].cost_usd == pytest.approx(0.70)
-    assert result.total_usd == pytest.approx(0.84)
+    assert result.total_usd == pytest.approx(1.05)
 
 
 @pytest.mark.asyncio

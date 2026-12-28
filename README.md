@@ -207,8 +207,6 @@ agent-eval gate baseline.json current.json --tolerance 0.34   # exit code 1 on a
 - Cost per passed run is shown as `unknown` when the model has no price. Pass `prices=` to `run_suite` to set one.
 - Text checks are plain substring matches. They suit ids, numbers and refusals, not the quality of long prose.
 
-[shopfloor-agent](https://github.com/Siddharth-1001/shopfloor-agent) uses this for a complete agent.
-
 ## CLI Commands
 
 ```bash
