@@ -30,12 +30,12 @@ pip install -e .
 # Run an example (no API key needed — uses mock LLM)
 python -m examples.langchain_example
 
-# View results
-agent-eval list
-agent-eval show <run_id>
+# View results (the example saves its trace in ./traces)
+agent-eval list --traces-dir traces
+agent-eval show <run_id> --traces-dir traces
 
 # Start the local dashboard
-agent-eval dashboard
+agent-eval dashboard --traces-dir traces
 ```
 
 Open [http://127.0.0.1:7000](http://127.0.0.1:7000) to see the dashboard.
