@@ -1,9 +1,8 @@
 # agent-eval-harness
 
-[![CI](https://github.com/Siddharth-1001/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/agent-eval-harness/actions)
+[![CI](https://github.com/Siddharth-1001/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddharth-1001/agent-eval-harness/actions)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/agent-eval-harness)](https://pypi.org/project/agent-eval-harness/)
 
 > Lightweight, open-source evaluation harness for agentic AI systems — trace, measure, and compare your AI agents in minutes. No vendor lock-in. All data stays on your machine.
 
@@ -23,40 +22,44 @@ Production AI agents fail in subtle ways that are invisible without structured o
 ## Quickstart
 
 ```bash
-# Install
-pip install agent-eval-harness
+# Install from source (not published on PyPI)
+git clone https://github.com/Siddharth-1001/agent-eval-harness.git
+cd agent-eval-harness
+pip install -e .
 
 # Run an example (no API key needed — uses mock LLM)
 python -m examples.langchain_example
 
-# View results
-agent-eval list
-agent-eval show <run_id>
+# View results (the example saves its trace in ./traces)
+agent-eval list --traces-dir traces
+agent-eval show <run_id> --traces-dir traces
 
 # Start the local dashboard
-agent-eval dashboard
+agent-eval dashboard --traces-dir traces
 ```
 
 Open [http://127.0.0.1:7000](http://127.0.0.1:7000) to see the dashboard.
 
 ## Installation
 
+This project is not published on PyPI. The `agent-eval-harness` package there is an unrelated project, so install from this repository:
+
 ```bash
 # Core (no framework dependencies)
-pip install agent-eval-harness
+pip install "agent-eval-harness @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
 
 # With a specific framework
-pip install 'agent-eval-harness[langchain]'
-pip install 'agent-eval-harness[openai]'
-pip install 'agent-eval-harness[anthropic]'
-pip install 'agent-eval-harness[crewai]'
-pip install 'agent-eval-harness[pydantic-ai]'
+pip install "agent-eval-harness[langchain] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[openai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[anthropic] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[crewai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[pydantic-ai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
 
 # All frameworks
-pip install 'agent-eval-harness[all]'
+pip install "agent-eval-harness[all] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
 
 # Development
-pip install 'agent-eval-harness[dev]'
+pip install "agent-eval-harness[dev] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
 ```
 
 **Requirements:** Python 3.12+
@@ -246,7 +249,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for:
 - Commit conventions
 
 ```bash
-git clone https://github.com/your-org/agent-eval-harness.git
+git clone https://github.com/Siddharth-1001/agent-eval-harness.git
 cd agent-eval-harness
 uv sync --all-extras
 uv run pytest          # 241 tests, 87%+ coverage
