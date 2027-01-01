@@ -1,6 +1,6 @@
 # agent-eval-harness
 
-[![CI](https://github.com/Siddharth-1001/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddharth-1001/agent-eval-harness/actions)
+[![CI](https://github.com/siddharthbhalsod/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharthbhalsod/agent-eval-harness/actions)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -23,7 +23,7 @@ Production AI agents fail in subtle ways that are invisible without structured o
 
 ```bash
 # Install from source (not published on PyPI)
-git clone https://github.com/Siddharth-1001/agent-eval-harness.git
+git clone https://github.com/siddharthbhalsod/agent-eval-harness.git
 cd agent-eval-harness
 pip install -e .
 
@@ -46,20 +46,20 @@ This project is not published on PyPI. The `agent-eval-harness` package there is
 
 ```bash
 # Core (no framework dependencies)
-pip install "agent-eval-harness @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
 
 # With a specific framework
-pip install "agent-eval-harness[langchain] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
-pip install "agent-eval-harness[openai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
-pip install "agent-eval-harness[anthropic] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
-pip install "agent-eval-harness[crewai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
-pip install "agent-eval-harness[pydantic-ai] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[langchain] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
+pip install "agent-eval-harness[openai] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
+pip install "agent-eval-harness[anthropic] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
+pip install "agent-eval-harness[crewai] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
+pip install "agent-eval-harness[pydantic-ai] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
 
 # All frameworks
-pip install "agent-eval-harness[all] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[all] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
 
 # Development
-pip install "agent-eval-harness[dev] @ git+https://github.com/Siddharth-1001/agent-eval-harness.git"
+pip install "agent-eval-harness[dev] @ git+https://github.com/siddharthbhalsod/agent-eval-harness.git"
 ```
 
 **Requirements:** Python 3.12+
@@ -249,7 +249,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for:
 - Commit conventions
 
 ```bash
-git clone https://github.com/Siddharth-1001/agent-eval-harness.git
+git clone https://github.com/siddharthbhalsod/agent-eval-harness.git
 cd agent-eval-harness
 uv sync --all-extras
 uv run pytest          # 241 tests, 87%+ coverage
